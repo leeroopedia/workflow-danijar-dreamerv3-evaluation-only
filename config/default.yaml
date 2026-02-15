@@ -1,0 +1,83 @@
+# DreamerV3 Evaluation-Only Configuration
+#
+# This configuration file controls the evaluation pipeline.
+# Override any value via CLI: python scripts/evaluate.py --key value
+
+# ── Required ──────────────────────────────────────────────────────────────────
+from_checkpoint: ""          # Path to pretrained DreamerV3 checkpoint (REQUIRED)
+task: "dummy_disc"           # Environment task in format: suite_taskname
+                             #   Examples: atari_pong, dmc_walker_walk, crafter_reward
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logdir: "logdir/{timestamp}" # Output directory for evaluation results
+log_every: 120               # Seconds between metric log writes
+
+logger:
+  outputs: [jsonl]           # Output backends: jsonl, tensorboard, wandb, scope
+  filter: "score|length|fps" # Terminal output filter (regex pattern)
+  timer: true
+  fps: 15                    # Video FPS for TensorBoard logging
+
+# ── Evaluation ────────────────────────────────────────────────────────────────
+envs: 4                      # Number of parallel evaluation environments
+steps: 1000000               # Total evaluation environment steps
+debug: false                 # Disable parallel envs for debugging (single-threaded)
+
+# ── Agent Architecture (must match checkpoint) ────────────────────────────────
+batch_size: 16
+batch_length: 64
+report_length: 32
+replay_context: 1
+seed: 0
+
+jax:
+  platform: cuda             # Device platform: cuda, cpu, tpu
+  compute_dtype: bfloat16
+  policy_devices: [0]
+  train_devices: [0]
+  jit: true
+  prealloc: true
+
+# ── Environment-Specific Presets ──────────────────────────────────────────────
+env:
+  atari:
+    size: [96, 96]
+    repeat: 4
+    sticky: true
+    gray: true
+    actions: all
+    lives: unused
+    noops: 30
+    autostart: false
+    pooling: 2
+    aggregate: max
+    resize: pillow
+    clip_reward: false
+  dmc:
+    size: [64, 64]
+    repeat: 1
+    proprio: true
+    image: true
+    camera: -1
+  crafter:
+    size: [64, 64]
+    logs: false
+  atari100k:
+    size: [64, 64]
+    repeat: 4
+    sticky: false
+    gray: false
+    actions: needed
+    lives: unused
+    noops: 30
+    autostart: false
+    resize: pillow
+    clip_reward: false
+
+# ── System ────────────────────────────────────────────────────────────────────
+usage:
+  psutil: true
+  nvsmi: true
+  gputil: false
+  malloc: false
+  gc: false

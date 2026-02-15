@@ -1,0 +1,25 @@
+# Core DreamerV3 dependencies
+jax>=0.4.0
+jaxlib>=0.4.0
+ninjax>=1.0
+optax>=0.1.7
+chex>=0.1.7
+numpy>=1.24.0
+
+# DreamerV3 framework packages
+elements-ai
+embodied
+portal-ai
+cloudpickle>=2.0
+
+# Configuration
+ruamel.yaml>=0.17.0
+
+# System monitoring
+psutil>=5.9.0
+
+# Environment suites (install as needed)
+# gymnasium>=0.26.0        # For Gym-based environments
+# dm-control>=1.0.0        # For DeepMind Control Suite
+# ale-py>=0.8.0            # For Atari environments
+# crafter>=1.8.0           # For Crafter environment
